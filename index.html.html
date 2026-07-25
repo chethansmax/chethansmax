@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chethan S — B2B Sales, Business Development &amp; Digital Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1B2A;
+    --panel: #16283D;
+    --panel-2: #1C3149;
+    --paper: #E7EAE2;
+    --paper-dim: #C9CEC4;
+    --ink: #10202F;
+    --brass: #C89B3C;
+    --brass-soft: #E0BE73;
+    --green: #3D7A5C;
+    --rule: rgba(231,234,226,0.14);
+    --rule-strong: rgba(231,234,226,0.28);
+    --max: 1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--brass-soft);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,27,42,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brandmark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.06em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brandmark .dot{width:8px;height:8px;border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(61,122,92,0.25);}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{font-size:13px; text-decoration:none; color:var(--paper-dim); letter-spacing:0.02em;}
+  nav a:hover{color:var(--brass-soft);}
+  nav .cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    border:1px solid var(--brass);
+    color:var(--brass-soft);
+    padding:8px 14px;
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  nav .cta:hover{background:var(--brass); color:var(--ink);}
+  @media (max-width:760px){ nav ul{display:none;} }
+
+  /* ===== HERO — deal record card ===== */
+  header.hero{
+    padding:72px 0 60px;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(180deg, rgba(200,155,60,0.035) 0px, rgba(200,155,60,0.035) 1px, transparent 1px, transparent 44px);
+    pointer-events:none;
+  }
+  .record-card{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--rule-strong);
+    border-radius:6px;
+    padding:38px 40px 32px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .record-card .tag{
+    position:absolute; top:-13px; left:36px;
+    background:var(--brass);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    padding:5px 12px;
+    border-radius:2px;
+  }
+  .record-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
+    flex-wrap:wrap;
+  }
+  .record-name{
+    font-size:clamp(38px, 6vw, 58px);
+    line-height:1;
+    color:var(--paper);
+  }
+  .record-role{
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--brass-soft);
+    letter-spacing:0.01em;
+  }
+  .status-stamp{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:15px;
+    color:var(--green);
+    border:2px solid var(--green);
+    border-radius:4px;
+    padding:8px 16px;
+    transform:rotate(-4deg);
+    white-space:nowrap;
+    letter-spacing:0.03em;
+  }
+  .record-meta{
+    margin-top:26px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+    padding-top:22px;
+    border-top:1px dashed var(--rule-strong);
+  }
+  .record-meta .field-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--paper-dim);
+    margin-bottom:6px;
+  }
+  .record-meta .field-value{font-size:14.5px; color:var(--paper);}
+  @media (max-width:700px){ .record-meta{grid-template-columns:repeat(2,1fr);} }
+
+  .hero-actions{margin-top:28px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary, .btn-secondary{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    letter-spacing:0.02em;
+  }
+  .btn-primary{background:var(--brass); color:var(--ink); font-weight:600;}
+  .btn-primary:hover{background:var(--brass-soft);}
+  .btn-secondary{border:1px solid var(--rule-strong); color:var(--paper);}
+  .btn-secondary:hover{border-color:var(--brass);}
+
+  /* ===== SNAPSHOT STRIP ===== */
+  .snapshot{
+    border-bottom:1px solid var(--rule);
+    padding:30px 0;
+  }
+  .snapshot .wrap{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .snap-item .num{font-family:'Fraunces', serif; font-size:34px; color:var(--brass-soft);}
+  .snap-item .label{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px;}
+  @media (max-width:700px){ .snapshot .wrap{grid-template-columns:repeat(2,1fr); row-gap:26px;} }
+
+  /* ===== SECTION shell ===== */
+  section{padding:76px 0;}
+  section.alt{background:var(--panel);}
+  .section-head{margin-bottom:44px; max-width:640px;}
+  .section-head h2{font-size:clamp(28px,4vw,38px); margin-top:10px; color:var(--paper);}
+  .section-head p{margin-top:14px; color:var(--paper-dim); font-size:15.5px;}
+
+  /* ===== PIPELINE (signature element) ===== */
+  .pipeline{position:relative;}
+  .pipeline-track{
+    position:absolute;
+    left:19px; top:6px; bottom:6px;
+    width:2px;
+    background:linear-gradient(180deg, var(--brass) 0%, var(--brass) 100%);
+    opacity:0.35;
+  }
+  .deal{
+    position:relative;
+    padding-left:56px;
+    margin-bottom:34px;
+  }
+  .deal:last-child{margin-bottom:0;}
+  .deal-node{
+    position:absolute; left:0; top:4px;
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--panel-2);
+    border:2px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--brass-soft);
+  }
+  .deal-card{
+    background:var(--panel-2);
+    border:1px solid var(--rule);
+    border-radius:5px;
+    padding:22px 26px;
+    position:relative;
+  }
+  .deal-card-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
+  }
+  .deal-card-head h3{font-size:20px; color:var(--paper);}
+  .deal-company{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--brass-soft); margin-top:4px;}
+  .deal-dates{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); white-space:nowrap; padding-top:4px;}
+  .won-stamp{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+    font-size:11.5px; color:var(--green);
+    border:1.5px solid var(--green);
+    border-radius:3px; padding:3px 9px;
+    transform:rotate(-3deg);
+    display:inline-block;
+    margin-top:10px;
+  }
+  .deal-bullets{margin-top:14px; padding-left:18px; color:var(--paper-dim); font-size:14.5px;}
+  .deal-bullets li{margin-bottom:6px;}
+  .deal-functions{
+    margin-top:14px; padding-top:14px; border-top:1px dashed var(--rule);
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper-dim); letter-spacing:0.01em;
+  }
+  .deal-functions b{color:var(--brass-soft); font-weight:600;}
+
+  /* ===== TWO-COLUMN PLAYBOOK ===== */
+  .playbook{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--rule); border:1px solid var(--rule);}
+  .playbook-col{background:var(--bg); padding:34px 32px;}
+  .playbook-col h3{font-size:21px; color:var(--paper); margin-bottom:6px;}
+  .playbook-col .sub{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--brass-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:18px;}
+  .playbook-col ul{list-style:none;}
+  .playbook-col li{
+    padding:10px 0; border-top:1px solid var(--rule);
+    font-size:14.5px; color:var(--paper-dim);
+    display:flex; gap:10px;
+  }
+  .playbook-col li:first-of-type{border-top:none;}
+  .playbook-col li::before{content:"—"; color:var(--brass); flex-shrink:0;}
+  @media (max-width:760px){ .playbook{grid-template-columns:1fr;} }
+
+  /* ===== TOOLS GRID ===== */
+  .tool-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+  .tool-group h4{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--brass-soft); margin-bottom:12px;
+  }
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    border:1px solid var(--rule-strong); border-radius:20px;
+    padding:6px 13px; color:var(--paper);
+  }
+  @media (max-width:700px){ .tool-groups{grid-template-columns:1fr;} }
+
+  /* ===== CERT + EDU ===== */
+  .cert-card{
+    background:var(--panel-2); border:1px solid var(--rule); border-radius:6px;
+    padding:28px 30px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center;
+  }
+  .cert-card .stamp-corner{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:600;
+    color:var(--green); border:1.5px solid var(--green); border-radius:3px;
+    padding:5px 11px; font-size:12px; transform:rotate(-3deg); white-space:nowrap;
+  }
+  .cert-title{font-size:19px; font-family:'Fraunces', serif; color:var(--paper);}
+  .cert-issuer{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--paper-dim); margin-top:6px;}
+  .edu-list{margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .edu-item{border-top:1px solid var(--rule); padding-top:12px;}
+  .edu-item .deg{font-size:15px; color:var(--paper);}
+  .edu-item .inst{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim); margin-top:4px;}
+  @media (max-width:700px){ .edu-list{grid-template-columns:1fr;} }
+
+  /* ===== FOOTER / CONTACT ===== */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:70px 0 46px;
+    text-align:center;
+  }
+  footer h2{font-size:clamp(30px,5vw,46px); color:var(--paper);}
+  footer p.sub{color:var(--paper-dim); margin-top:14px; max-width:480px; margin-left:auto; margin-right:auto;}
+  .contact-row{display:flex; justify-content:center; gap:16px; margin-top:32px; flex-wrap:wrap;}
+  .lang-row{margin-top:40px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;}
+  .lang-chip{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper-dim); border:1px solid var(--rule); border-radius:20px; padding:5px 12px;}
+  .foot-meta{margin-top:52px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper-dim); opacity:0.7;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brandmark"><span class="dot"></span>CHETHAN&nbsp;S · SALES &amp; MARKETING RECORD</div>
+    <ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#playbook">Playbook</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+    </ul>
+    <a class="cta" href="mailto:chethansklr2020@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="record-card">
+      <span class="tag">DEAL RECORD № CS-2026</span>
+      <div class="record-top">
+        <div>
+          <h1 class="record-name">Chethan S</h1>
+          <div class="record-role">B2B Sales &amp; Business Development · Digital Marketing</div>
+        </div>
+        <div class="status-stamp">OPEN — TO OPPORTUNITIES</div>
+      </div>
+
+      <div class="record-meta">
+        <div>
+          <div class="field-label">Based in</div>
+          <div class="field-value">Bangalore, India</div>
+        </div>
+        <div>
+          <div class="field-label">Experience</div>
+          <div class="field-value">9+ years, 6 organizations</div>
+        </div>
+        <div>
+          <div class="field-label">Core strength</div>
+          <div class="field-value">Full-cycle B2B sales &amp; CRM ops</div>
+        </div>
+        <div>
+          <div class="field-label">Added edge</div>
+          <div class="field-value">IIT Roorkee-certified digital marketer</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:chethansklr2020@gmail.com">Email Chethan</a>
+        <a class="btn-secondary" href="tel:+919980092563">Call +91 99800 92563</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="snapshot">
+  <div class="wrap">
+    <div class="snap-item reveal">
+      <div class="num">9+</div>
+      <div class="label">Years in B2B sales &amp; ops</div>
+    </div>
+    <div class="snap-item reveal">
+      <div class="num">5</div>
+      <div class="label">Industries sold into</div>
+    </div>
+    <div class="snap-item reveal">
+      <div class="num">5</div>
+      <div class="label">Languages spoken</div>
+    </div>
+    <div class="snap-item reveal">
+      <div class="num">2026</div>
+      <div class="label">Digital Marketing cert, IIT Roorkee</div>
+    </div>
+  </div>
+</div>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Career Pipeline</div>
+      <h2>Every role, closed &amp; won.</h2>
+      <p>Six deals across furniture, telecom, FMCG, ed-tech and BFSI — each one a full-cycle engagement from acquisition to delivery.</p>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipeline-track"></div>
+
+      <div class="deal reveal">
+        <div class="deal-node">06</div>
+        <div class="deal-card">
+          <div class="deal-card-head">
+            <div>
+              <h3>In-Charge — Project Execution</h3>
+              <div class="deal-company">Dequalita Furniture India Pvt Ltd</div>
+            </div>
+            <div class="deal-dates">Jul 2025 – Dec 2025</div>
+          </div>
+          <span class="won-stamp">CLOSED · WON</span>
+          <ul class="deal-bullets">
+            <li>Owned end-to-end project execution for commercial and residential furniture installations.</li>
+            <li>Coordinated clients, vendors and installation teams for on-time, quality-checked delivery.</li>
+            <li>Ran site surveys, material planning and resource allocation against project timelines.</li>
+            <li>Resolved client escalations during execution and supervised the installation team on safety and quality.</li>
+          </ul>
+          <div class="deal-functions"><b>Key functions:</b> Project Planning &amp; Coordination · Vendor &amp; Team Management · Site Supervision · Client Relationship Management</div>
+        </div>
+      </div>
+
+      <div class="deal reveal">
+        <div class="deal-node">05</div>
+        <div class="deal-card">
+          <div class="deal-card-head">
+            <div>
+              <h3>Business Development Manager — B2B Sales</h3>
+              <div class="deal-company">Dequalita Furniture India Pvt Ltd</div>
+            </div>
+            <div class="deal-dates">Jan 2025 – Jun 2025</div>
+          </div>
+          <span class="won-stamp">CLOSED · WON</span>
+          <ul class="deal-bullets">
+            <li>Acquired new B2B clients — corporate offices, hotels and real estate developers — across Bangalore.</li>
+            <li>Ran the complete sales cycle: lead generation, demos, negotiation and closure.</li>
+            <li>Built relationships with key decision-makers and procurement heads to drive repeat business.</li>
+            <li>Hit monthly sales targets consistently while tracking pipeline through CRM.</li>
+          </ul>
+          <div class="deal-functions"><b>Key functions:</b> New Client Acquisition · Sales Negotiation &amp; Closure · CRM &amp; Pipeline Management · MIS Reporting</div>
+        </div>
+      </div>
+
+      <div class="deal reveal">
+        <div class="deal-node">04</div>
+        <div class="deal-card">
+          <div class="deal-card-head">
+            <div>
+              <h3>Associate Team Leader — B2B Sales &amp; CRM</h3>
+              <div class="deal-company">Bharti Telemedia Services Ltd. (Airtel)</div>
+            </div>
+            <div class="deal-dates">2021 – Dec 2024</div>
+          </div>
+          <span class="won-stamp">CLOSED · WON</span>
+          <ul class="deal-bullets">
+            <li>Onboarded new B2B customers across the Karnataka region.</li>
+            <li>Owned customer satisfaction across service-franchise delivery and complaint resolution.</li>
+            <li>Ran site survey and feasibility checks for new Multi-Dwelling Unit (MDU) installations.</li>
+          </ul>
+          <div class="deal-functions"><b>Key functions:</b> New Sales · Technical Support · System Maintenance · MIS · Complaint Handling</div>
+        </div>
+      </div>
+
+      <div class="deal reveal">
+        <div class="deal-node">03</div>
+        <div class="deal-card">
+          <div class="deal-card-head">
+            <div>
+              <h3>Sr. Associate — Operations &amp; CRM</h3>
+              <div class="deal-company">Waycool Foods and Products Pvt Ltd</div>
+            </div>
+            <div class="deal-dates">2018 – 2020</div>
+          </div>
+          <span class="won-stamp">CLOSED · WON</span>
+          <ul class="deal-bullets">
+            <li>Owned customer satisfaction on product quality and filtration standards.</li>
+            <li>Issued credit notes and coordinated with auditors for record maintenance.</li>
+            <li>Managed supply chain fulfillment, PODs and sales team requirements.</li>
+          </ul>
+          <div class="deal-functions"><b>Key functions:</b> Dispatch of Sales Material · Inward of Goods · Daily Inventory · Manpower Management · Sales Returns</div>
+        </div>
+      </div>
+
+      <div class="deal reveal">
+        <div class="deal-node">02</div>
+        <div class="deal-card">
+          <div class="deal-card-head">
+            <div>
+              <h3>Operations Associate</h3>
+              <div class="deal-company">Edureka (Brain4ce Education Services)</div>
+            </div>
+            <div class="deal-dates">2017 – 2018</div>
+          </div>
+          <span class="won-stamp">CLOSED · WON</span>
+          <ul class="deal-bullets">
+            <li>Coordinated a 30-person team across Support, Escalations, Operations and Instructor functions.</li>
+            <li>Owned TAT and SLAs for every ticket, with best-in-class resolutions.</li>
+            <li>Flagged information gaps to the business development team to shape requirements.</li>
+          </ul>
+          <div class="deal-functions"><b>Key functions:</b> Batch Validation &amp; Creation · Class Scheduling · GoToWebinar Session Management · Instructor Issue Handling</div>
+        </div>
+      </div>
+
+      <div class="deal reveal">
+        <div class="deal-node">01</div>
+        <div class="deal-card">
+          <div class="deal-card-head">
+            <div>
+              <h3>Financial Consultant</h3>
+              <div class="deal-company">HDFC Life Insurance</div>
+            </div>
+            <div class="deal-dates">2015 – 2017</div>
+          </div>
+          <span class="won-stamp">CLOSED · WON</span>
+          <ul class="deal-bullets">
+            <li>Advised clients on life insurance and financial planning products suited to their needs.</li>
+            <li>Consistently met sales targets while maintaining client portfolios through regular follow-ups.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="playbook">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Playbook</div>
+      <h2>Two disciplines, one operator.</h2>
+      <p>Field-tested sales and operations skill, backed by a formal digital marketing credential — useful for teams that want a BDM who can also run the funnel.</p>
+    </div>
+
+    <div class="playbook reveal">
+      <div class="playbook-col">
+        <div class="sub">Sales &amp; Operations</div>
+        <h3>Field-built</h3>
+        <ul>
+          <li>New B2B client acquisition and full sales-cycle ownership</li>
+          <li>Negotiation, deal closure and key-account relationship management</li>
+          <li>CRM and pipeline management with MIS reporting</li>
+          <li>Project execution: site survey, vendor coordination, on-time delivery</li>
+          <li>Team leadership, escalation handling and SLA ownership</li>
+          <li>Conflict resolution under high-pressure, deadline-driven conditions</li>
+        </ul>
+      </div>
+      <div class="playbook-col">
+        <div class="sub">Digital Marketing</div>
+        <h3>Formally certified</h3>
+        <ul>
+          <li>SEO: keyword research, meta optimization, link building</li>
+          <li>Google Ads: Search, Display, Shopping, YouTube campaign execution</li>
+          <li>Meta Ads: campaign build, targeting and creative management</li>
+          <li>GA4 &amp; Search Console: performance tracking and conversion setup</li>
+          <li>Content calendars, email marketing and lead-nurture workflows</li>
+          <li>AI-assisted content and creative production for marketing at speed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Stack</div>
+      <h2>Tools he runs the desk with.</h2>
+    </div>
+
+    <div class="tool-groups reveal">
+      <div class="tool-group">
+        <h4>CRM &amp; Operations</h4>
+        <div class="tag-row">
+          <span class="tag">CRM Tools</span>
+          <span class="tag">Freshdesk</span>
+          <span class="tag">Zoho OMS</span>
+          <span class="tag">GoFrugal RPOS</span>
+          <span class="tag">GoToWebinar</span>
+          <span class="tag">MS Office Suite</span>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h4>Marketing &amp; Analytics</h4>
+        <div class="tag-row">
+          <span class="tag">Google Ads</span>
+          <span class="tag">Google Analytics 4</span>
+          <span class="tag">Meta Ads Manager</span>
+          <span class="tag">Google Search Console</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Mailchimp</span>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h4>AI-Assisted Workflow</h4>
+        <div class="tag-row">
+          <span class="tag">ChatGPT &amp; Claude</span>
+          <span class="tag">Google Gemini</span>
+          <span class="tag">Canva AI</span>
+          <span class="tag">Grammarly AI</span>
+          <span class="tag">Jasper / Copy.ai</span>
+          <span class="tag">Midjourney / Firefly</span>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h4>Languages</h4>
+        <div class="tag-row">
+          <span class="tag">English</span>
+          <span class="tag">Kannada</span>
+          <span class="tag">Telugu</span>
+          <span class="tag">Tamil</span>
+          <span class="tag">Hindi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="credentials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Credentials</div>
+      <h2>On record.</h2>
+    </div>
+
+    <div class="cert-card reveal">
+      <div>
+        <div class="cert-title">Executive Post Graduate Certification in Digital Marketing &amp; Analytics</div>
+        <div class="cert-issuer">iHUB DivyaSampark, IIT Roorkee — in association with Intellipaat · Issued June 2026</div>
+      </div>
+      <div class="stamp-corner">VERIFIED</div>
+    </div>
+
+    <div class="edu-list reveal">
+      <div class="edu-item">
+        <div class="deg">B.Com</div>
+        <div class="inst">Bangalore North University · 2021 – 2024</div>
+      </div>
+      <div class="edu-item">
+        <div class="deg">PUC</div>
+        <div class="inst">Government Junior College, Mulbagal · 2012</div>
+      </div>
+      <div class="edu-item">
+        <div class="deg">SSLC</div>
+        <div class="inst">Government High School, Mulbagal · 2009</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Next Step</div>
+    <h2>Let's close this one too.</h2>
+    <p class="sub">Open to B2B Sales, Business Development Manager and Digital Marketing roles in Bangalore and beyond.</p>
+    <div class="contact-row">
+      <a class="btn-primary" href="mailto:chethansklr2020@gmail.com">chethansklr2020@gmail.com</a>
+      <a class="btn-secondary" href="tel:+919980092563">+91 99800 92563</a>
+    </div>
+    <div class="lang-row">
+      <span class="lang-chip">No. 35, 10th Cross, Vijaya Bank Colony, Bangalore – 560049</span>
+    </div>
+    <div class="foot-meta">RECORD CS-2026 · STATUS: OPEN · LAST UPDATED JUL 2026</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
